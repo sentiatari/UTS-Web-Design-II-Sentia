@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Rasa Nusantara Fest 2025</title>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        />
+        <style>
+            body {
+                font-family: 'Segoe UI', sans-serif;
+                background: #fff5f8;
+            }
+            .navbar {
+                background: #8b1e5a;
+            }
+            .hero {
+                background: linear-gradient(135deg, #8b1e5a, #c2185b);
+                color: #fff;
+                padding: 120px 0;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 4rem;
+                font-weight: 900;
+            }
+            .stat-card,
+            .ticket-card,
+            .contact-card,
+            .booth-card {
+                background: #fff;
+                border-radius: 18px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+                transition: 0.3s;
+            }
+            .stat-card:hover,
+            .ticket-card:hover,
+            .contact-card:hover,
+            .booth-card:hover {
+                transform: translateY(-8px);
+            }
+            .section-title {
+                border-left: 6px solid #c2185b;
+                padding-left: 15px;
+                font-weight: 700;
+                margin-bottom: 30px;
+            }
+            .booth-img {
+                height: 220px;
+                object-fit: cover;
+                width: 100%;
+                transition: 0.5s;
+            }
+            .booth-card:hover .booth-img {
+                transform: scale(1.08);
+            }
+
+            #jadwal {
+                position: relative;
+                overflow: hidden;
+            }
+
+            #jadwal::before {
+                content: '';
+                position: absolute;
+                width: 300px;
+                height: 300px;
+                background: rgba(194, 24, 91, 0.12);
+                border-radius: 50%;
+                top: -100px;
+                right: -100px;
+                filter: blur(70px);
+            }
+
+            .schedule-wrapper {
+                background: rgba(255, 255, 255, 0.45);
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+
+                border-radius: 25px;
+
+                overflow: hidden;
+
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08),
+                    0 0 30px rgba(194, 24, 91, 0.08);
+
+                border: 1px solid rgba(255, 255, 255, 0.4);
+            }
+
+            .schedule-table {
+                margin-bottom: 0;
+            }
+
+            .schedule-table thead th {
+                background: linear-gradient(135deg, #343a40, #222);
+
+                color: white;
+
+                border: none;
+
+                padding: 20px;
+
+                font-size: 1.1rem;
+
+                letter-spacing: 0.5px;
+            }
+
+            .schedule-table tbody td {
+                padding: 22px;
+                vertical-align: middle;
+            }
+
+            .schedule-table tbody tr {
+                transition: 0.35s;
+            }
+
+            .schedule-table tbody tr:hover {
+                background: rgba(194, 24, 91, 0.08);
+
+                transform: scale(1.01);
+
+                box-shadow: inset 5px 0 #c2185b;
+            }
+
+            .schedule-badge {
+                padding: 10px 16px;
+
+                border-radius: 30px;
+
+                font-size: 0.9rem;
+
+                font-weight: 600;
+
+                animation: badgeFloat 3s ease-in-out infinite;
+            }
+
+            @keyframes badgeFloat {
+                0%,
+                100% {
+                    transform: translateY(0);
+                }
+
+                50% {
+                    transform: translateY(-3px);
+                }
+            }
+
+            .schedule-title-icon {
+                color: #c2185b;
+                margin-right: 10px;
+            }
+            .price {
+                font-size: 2.2rem;
+                color: #c2185b;
+                font-weight: bold;
+            }
+            .featured {
+                border: 3px solid #c2185b;
+                position: relative;
+            }
+            .popular-badge {
+                position: absolute;
+                top: -12px;
+                right: 15px;
+                background: #c2185b;
+                color: #fff;
+                padding: 6px 14px;
+                border-radius: 30px;
+                font-size: 0.8rem;
+                font-weight: 700;
+            }
+
+            #kontak {
+                position: relative;
+                overflow: hidden;
+            }
+
+            #kontak::before {
+                content: '';
+                position: absolute;
+                width: 350px;
+                height: 350px;
+                background: rgba(194, 24, 91, 0.15);
+                border-radius: 50%;
+                top: -120px;
+                left: -120px;
+                filter: blur(60px);
+            }
+
+            #kontak::after {
+                content: '';
+                position: absolute;
+                width: 300px;
+                height: 300px;
+                background: rgba(139, 30, 90, 0.12);
+                border-radius: 50%;
+                bottom: -120px;
+                right: -120px;
+                filter: blur(70px);
+            }
+
+            .contact-card {
+                position: relative;
+                overflow: hidden;
+
+                background: rgba(255, 255, 255, 0.45);
+
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+
+                border: 1px solid rgba(255, 255, 255, 0.35);
+
+                border-radius: 24px;
+
+                transition: 0.45s ease;
+            }
+
+            .contact-card:hover {
+                transform: translateY(-12px);
+                box-shadow: 0 25px 50px rgba(194, 24, 91, 0.18),
+                    0 0 35px rgba(194, 24, 91, 0.15);
+            }
+
+            .contact-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+
+                background: linear-gradient(
+                    120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.5),
+                    transparent
+                );
+
+                transition: 0.8s;
+            }
+
+            .contact-card:hover::before {
+                left: 100%;
+            }
+
+            .contact-title {
+                font-size: 2rem;
+                font-weight: 700;
+            }
+
+            .contact-info p {
+                margin-bottom: 18px;
+                font-size: 1.05rem;
+            }
+
+            .contact-info strong {
+                color: #8b1e5a;
+            }
+
+            .btn-contact {
+                border: none;
+                border-radius: 50px;
+                padding: 12px 28px;
+                background: linear-gradient(135deg, #c2185b, #8b1e5a);
+
+                color: white;
+                font-weight: 600;
+
+                transition: 0.35s;
+            }
+
+            .btn-contact:hover {
+                color: white;
+                transform: translateY(-4px);
+                box-shadow: 0 12px 25px rgba(194, 24, 91, 0.4);
+            }
+
+            .social-icon-img {
+                width: 70px;
+                height: 70px;
+
+                object-fit: contain;
+
+                transition: 0.4s ease;
+
+                animation: floatIcon 3s ease-in-out infinite;
+            }
+
+            .social-icon-img:nth-child(2) {
+                animation-delay: 0.5s;
+            }
+
+            .social-icon-img:nth-child(3) {
+                animation-delay: 1s;
+            }
+
+            .social-icon-img:hover {
+                transform: scale(1.2) rotate(10deg);
+
+                filter: drop-shadow(0 0 20px rgba(194, 24, 91, 0.45));
+            }
+
+            @keyframes floatIcon {
+                0%,
+                100% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(-12px);
+                }
+            }
+
+            .social-btn {
+                margin-top: 30px;
+
+                border-radius: 50px;
+
+                padding: 12px 32px;
+
+                font-weight: 600;
+
+                transition: 0.35s;
+            }
+
+            .social-btn:hover {
+                transform: translateY(-4px);
+            }
+
+            .location-icon {
+                color: #c2185b;
+                font-size: 2rem;
+
+                animation: pulse 2s infinite;
+            }
+
+            @keyframes pulse {
+                0% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.15);
+                }
+                100% {
+                    transform: scale(1);
+                }
+            }
+
+            footer {
+                background: #8b1e5a;
+                color: #fff;
+            }
+            .countdown-box {
+                background: rgba(255, 255, 255, 0.15);
+                padding: 20px;
+                border-radius: 15px;
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container">
+                <a class="navbar-brand font-weight-bold" href="#">
+                    Rasa Nusantara Fest
+                </a>
+                <button
+                    class="navbar-toggler"
+                    data-toggle="collapse"
+                    data-target="#nav"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="nav">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#booth">Booth</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#jadwal">Jadwal</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#pesan">Tiket</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#kontak">Kontak</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="container">
+                <h1>RASA NUSANTARA FEST 2025</h1>
+                <p class="lead">
+                    Satu Tempat, Ratusan Cita Rasa dari Seluruh Penjuru
+                    Indonesia
+                </p>
+                <p><b>22–24 Agustus 2025 | Lapangan Gasibu, Bandung</b></p>
+
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-3">
+                        <div class="stat-card p-4 text-dark">
+                            <h2>50+</h2>
+                            Booth Kuliner
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="stat-card p-4 text-dark">
+                            <h2>10.000+</h2>
+                            Pengunjung
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="stat-card p-4 text-dark">
+                            <h2>3 Hari</h2>
+                            Festival
+                        </div>
+                    </div>
+                </div>
+
+                <div class="countdown-box mt-4">
+                    <h3>Countdown Festival</h3>
+                    <h2 id="countdown">Memuat...</h2>
+                </div>
+            </div>
+        </section>
+
+        <section id="booth" class="py-5">
+            <div class="container">
+                <h2 class="section-title">Booth Kuliner Unggulan</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="booth-card overflow-hidden">
+                            <img
+                                class="booth-img"
+                                src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80"
+                            />
+                            <div class="p-3">
+                                <h4>Mie Aceh Pak Doel</h4>
+                                <p>Mie tebal dengan kuah rempah khas Aceh.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="booth-card overflow-hidden">
+                            <img
+                                class="booth-img"
+                                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80"
+                            />
+                            <div class="p-3">
+                                <h4>Sate Madura Hj. Siti</h4>
+                                <p>
+                                    Sate ayam dan kambing dengan bumbu kacang.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="booth-card overflow-hidden">
+                            <img
+                                class="booth-img"
+                                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
+                            />
+                            <div class="p-3">
+                                <h4>Rendang Bu Minah</h4>
+                                <p>Rendang sapi khas Sumatera Barat.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="booth-card overflow-hidden">
+                            <img
+                                class="booth-img"
+                                src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80"
+                            />
+                            <div class="p-3">
+                                <h4>Ayam Betutu Bali</h4>
+                                <p>
+                                    Ayam kampung berbumbu rempah khas Bali yang
+                                    dimasak perlahan hingga meresap sempurna dan
+                                    kaya cita rasa.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="booth-card overflow-hidden">
+                            <img
+                                class="booth-img"
+                                src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80"
+                            />
+                            <div class="p-3">
+                                <h4>Pallu Basa Makassar</h4>
+                                <p>
+                                    Sup daging khas Makassar dengan kuah rempah
+                                    gurih yang disajikan hangat bersama taburan
+                                    kelapa sangrai.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="booth-card overflow-hidden">
+                            <img
+                                class="booth-img"
+                                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+                            />
+                            <div class="p-3">
+                                <h4>Kue Lapis Surabaya</h4>
+                                <p>
+                                    Kue lapis premium bertekstur lembut dengan
+                                    aroma butter yang khas dan rasa manis yang
+                                    elegan.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="jadwal" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-alt schedule-title-icon"></i>
+                    Jadwal Acara Festival
+                </h2>
+
+                <div class="schedule-wrapper">
+                    <div class="table-responsive">
+                        <table class="table schedule-table">
+                            <thead>
+                                <tr>
+                                    <th>Hari</th>
+                                    <th>Waktu</th>
+                                    <th>Acara</th>
+                                    <th>Panggung</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td><strong>Hari 1</strong></td>
+
+                                    <td>10.00 WIB</td>
+
+                                    <td>
+                                        <span
+                                            class="badge badge-danger schedule-badge"
+                                        >
+                                            🍳 Cooking Demo
+                                        </span>
+                                    </td>
+
+                                    <td>Main Stage</td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>Hari 1</strong></td>
+
+                                    <td>14.00 WIB</td>
+
+                                    <td>
+                                        <span
+                                            class="badge badge-warning schedule-badge"
+                                        >
+                                            🌶️ Lomba Pedas
+                                        </span>
+                                    </td>
+
+                                    <td>Arena B</td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>Hari 2</strong></td>
+
+                                    <td>09.00 WIB</td>
+
+                                    <td>
+                                        <span
+                                            class="badge badge-success schedule-badge"
+                                        >
+                                            🎓 Workshop
+                                        </span>
+                                    </td>
+
+                                    <td>Arena B</td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>Hari 3</strong></td>
+
+                                    <td>16.00 WIB</td>
+
+                                    <td>
+                                        <span
+                                            class="badge badge-primary schedule-badge"
+                                        >
+                                            🎉 Closing Ceremony
+                                        </span>
+                                    </td>
+
+                                    <td>Main Stage</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pesan" class="py-5">
+            <div class="container">
+                <h2 class="section-title">Pesan Tiket</h2>
+                <div class="card shadow p-4 border-0">
+                    <div class="alert alert-light border">
+                        <strong>Informasi:</strong>
+                        E-ticket akan dikirim ke email setelah pembayaran
+                        berhasil diverifikasi.
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <input
+                                class="form-control"
+                                placeholder="Nama Lengkap"
+                            />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <input class="form-control" placeholder="Email" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <input
+                                class="form-control"
+                                placeholder="Nomor Telepon"
+                            />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <select class="form-control">
+                                <option>Harian</option>
+                                <option>Festival Pass</option>
+                                <option>VIP Pass</option>
+                            </select>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <textarea
+                                class="form-control"
+                                rows="4"
+                                placeholder="Catatan tambahan (opsional)"
+                            ></textarea>
+                        </div>
+                        <div class="col-12">
+                            <div class="custom-control custom-checkbox">
+                                <input
+                                    type="checkbox"
+                                    class="custom-control-input"
+                                    id="setuju"
+                                />
+                                <label
+                                    class="custom-control-label"
+                                    for="setuju"
+                                >
+                                    Saya menyetujui syarat dan ketentuan
+                                    pembelian tiket.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger btn-lg btn-block mt-4">
+                        Pesan Tiket Sekarang
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 bg-white">
+            <div class="container">
+                <h2 class="section-title">Harga Tiket</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4 d-flex">
+                        <div class="ticket-card p-4 text-center w-100 h-100">
+                            <h3>Harian</h3>
+                            <div class="price">Rp45.000</div>
+                            <ul>
+                                <li>Akses 1 hari</li>
+                                <li>Semua area umum</li>
+                                <li>Doorprize festival</li>
+                            </ul>
+                            <a
+                                href="#"
+                                class="btn btn-outline-danger btn-block mt-3"
+                            >
+                                Pilih Tiket
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4 d-flex">
+                        <div
+                            class="ticket-card p-4 text-center featured w-100 h-100"
+                        >
+                            <span class="popular-badge">TERPOPULER</span>
+                            <h3>Festival Pass</h3>
+                            <div class="price">Rp99.000</div>
+                            <ul>
+                                <li>Akses penuh 3 hari</li>
+                                <li>Goodie Bag Eksklusif</li>
+                                <li>Prioritas antrean</li>
+                                <li>Voucher kuliner</li>
+                            </ul>
+                            <a href="#" class="btn btn-danger btn-block mt-3">
+                                Pilih Tiket
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4 d-flex">
+                        <div class="ticket-card p-4 text-center w-100 h-100">
+                            <h3>VIP Pass</h3>
+                            <div class="price">Rp199.000</div>
+                            <ul>
+                                <li>Akses penuh 3 hari</li>
+                                <li>VIP Lounge</li>
+                                <li>Meet & Greet Chef</li>
+                                <li>Merchandise Eksklusif</li>
+                            </ul>
+                            <a
+                                href="#"
+                                class="btn btn-outline-danger btn-block mt-3"
+                            >
+                                Pilih Tiket
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontak" class="py-5">
+            <div class="container">
+                <h2 class="section-title">Hubungi Panitia</h2>
+
+                <div class="row">
+                    <!-- INFORMASI EVENT -->
+
+                    <div class="col-lg-6 mb-4 d-flex">
+                        <div class="contact-card p-5 h-100 w-100">
+                            <div class="mb-4">
+                                <i
+                                    class="fas fa-map-marker-alt location-icon"
+                                ></i>
+                            </div>
+
+                            <h3 class="contact-title mb-3">Informasi Event</h3>
+
+                            <p class="text-muted mb-4">
+                                Tim panitia siap membantu kebutuhan peserta,
+                                sponsor, tenant, maupun pertanyaan umum mengenai
+                                festival.
+                            </p>
+
+                            <div class="contact-info">
+                                <p>
+                                    <strong>Lokasi :</strong>
+                                    Lapangan Gasibu, Bandung
+                                </p>
+
+                                <p>
+                                    <strong>Email :</strong>
+                                    panitia@rasanusantarafest.com
+                                </p>
+
+                                <p>
+                                    <strong>Telepon :</strong>
+                                    0812-3456-7890
+                                </p>
+                            </div>
+
+                            <div class="mt-auto pt-3">
+                                <button class="btn-contact">
+                                    Hubungi Sekarang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MEDIA SOSIAL -->
+
+                    <div class="col-lg-6 mb-4 d-flex">
+                        <div class="contact-card p-5 h-100 w-100 text-center">
+                            <h3 class="contact-title mb-3">Media Sosial</h3>
+
+                            <p class="text-muted">
+                                Ikuti informasi terbaru, giveaway, promo tiket,
+                                dan update tenant kuliner.
+                            </p>
+
+                            <div
+                                class="d-flex justify-content-center align-items-center mt-4"
+                            >
+                                <img
+                                    src="img/instagram_icon.png.webp"
+                                    class="social-icon-img mx-3"
+                                    alt=""
+                                />
+
+                                <img
+                                    src="img/tiktok_icon.png"
+                                    class="social-icon-img mx-3"
+                                    alt=""
+                                />
+
+                                <img
+                                    src="img/facebook_icon.png"
+                                    class="social-icon-img mx-3"
+                                    alt=""
+                                />
+                            </div>
+
+                            <div class="mt-4">
+                                <button
+                                    class="btn btn-outline-danger social-btn"
+                                >
+                                    Kunjungi Media Sosial
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center py-4">
+            <h4>Rasa Nusantara Fest</h4>
+            <p>© 2025 All Rights Reserved</p>
+        </footer>
+
+        <script>
+            const target = new Date('August 22, 2026 00:00:00').getTime();
+            setInterval(function () {
+                const now = new Date().getTime();
+                const distance = target - now;
+                const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const h = Math.floor(
+                    (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+                );
+                const m = Math.floor((distance % (1000 * 60 * 60)) / 60000);
+                const s = Math.floor((distance % 60000) / 1000);
+                document.getElementById('countdown').innerHTML =
+                    d + ' Hari ' + h + ' Jam ' + m + ' Menit ' + s + ' Detik';
+            }, 1000);
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
